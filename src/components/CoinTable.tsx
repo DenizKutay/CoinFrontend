@@ -1,9 +1,12 @@
 import type { Coin } from "../data/coins";
 import { TrendingUp, TrendingDown } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface CoinTableProps {
   coins: Coin[];
 }
+
+
 
 const formatNumber = (num: number): string => {
   if (num === undefined) return "-";
@@ -15,12 +18,12 @@ const formatNumber = (num: number): string => {
 
 const formatPrice = (price: number): string => { if (price >= 1000) return `$${price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; if (price >= 1) return `$${price.toFixed(2)}`; return `$${price.toFixed(4)}`; };
 export const CoinTable = ({ coins }: CoinTableProps) => {
-  console.log(coins);
+  const navigate = useNavigate();
   return (
     <div className="glass-card rounded-xl overflow-hidden border-2 border-border">
       <table className="w-full">
         <thead>
-          <tr className="border-b border-border/50">
+          <tr className="border-b border-border/50" >
             <th className="text-left text-muted-foreground text-xs font-medium uppercase tracking-wider px-6 py-4">
               #
             </th>
@@ -47,6 +50,7 @@ export const CoinTable = ({ coins }: CoinTableProps) => {
 
             return (
               <tr
+                onClick={() => navigate(`/coin/${coin.symbol}`)}
                 key={coin.id}
                 className="border-b border-border/30 last:border-b-0 hover:bg-secondary/30 transition-colors cursor-pointer group animate-fade-in"
                 style={{ animationDelay: `${index * 50}ms` }}
